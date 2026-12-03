@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Move from Medium to beehiiv (writers' newsletter migration) | Which Newsletter</title>
+  <meta name="description" content="Process map for Medium writers moving to a beehiiv newsletter: decide whether to leave or run both, export posts and email subscribers, import with consent, handle duplicate content and canonicals, and point readers to your list.">
+  <link rel="stylesheet" href="/which-newsletter/styles.css">
+  <link rel="canonical" href="https://tolmondh.github.io/which-newsletter/guides/medium-to-beehiiv.html">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-logo" href="/which-newsletter/">Which Newsletter</a>
+      <nav aria-label="Primary">
+        <ul class="site-nav">
+          <li><a href="/which-newsletter/">Home</a></li>
+          <li><a href="/which-newsletter/compare.html">Compare</a></li>
+          <li><a href="/which-newsletter/guides/" aria-current="page">Guides</a></li>
+          <li><a href="/which-newsletter/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <h1>Move from Medium to beehiiv</h1>
+      <p class="lede">
+        A practical plan for writers who built a following on Medium and want an email list and publication they control:
+        decide whether to leave or run both, export what Medium lets you take, bring readers over with consent, and avoid duplicate-content mistakes.
+        Confirm each step against current Medium and beehiiv help docs before you change anything.
+      </p>
+      <p class="affiliate-notice"><strong>Commission notice:</strong> If you sign up through links on this page, I may earn a commission at no cost to you. It doesn't change what I recommend. <a href="/which-newsletter/disclosure.html">Details</a>.</p>
+      <p class="meta">Guide outline · December 2026 · See also <a href="/which-newsletter/guides/substack-to-beehiiv.html">Substack → beehiiv</a> · <a href="/which-newsletter/disclosure.html">Affiliate disclosure</a></p>
+
+      <nav class="guide-toc" aria-labelledby="toc-heading">
+        <h2 id="toc-heading">On this page</h2>
+        <ol>
+          <li><a href="#decide">Decide if a move fits</a></li>
+          <li><a href="#caveats">Honest caveats</a></li>
+          <li><a href="#options">Leave vs. run both</a></li>
+          <li><a href="#export">Export from Medium</a></li>
+          <li><a href="#import">Import readers into beehiiv</a></li>
+          <li><a href="#posts">Posts, canonicals, and SEO</a></li>
+          <li><a href="#money">Replacing Partner Program income</a></li>
+          <li><a href="#dns">Domain and sending setup</a></li>
+          <li><a href="#cutover">Announcement and cutover</a></li>
+          <li><a href="#checklist">Final checklist</a></li>
+        </ol>
+      </nav>
+
+      <div class="note">
+        <p><strong>Disclaimer:</strong> Medium and beehiiv change features, export options, and payout rules over time. This is a process map, not a vendor guarantee, and it is not legal advice. Medium followers are not the same as email subscribers, and only readers who opted in to email are candidates for import. beehiiv links below may earn a commission; Medium is mentioned with no affiliate attribution.</p>
+      </div>
+
+      <div class="soft-box">
+        <p>
+          Want a place to land before you move anything? You can set up a beehiiv publication on the free Launch tier, import a few posts, and test your signup page, then upgrade only if you need a paid feature.
+        </p>
+        <p>
+          <a class="btn" href="https://www.beehiiv.com/?via=tolmond-harrison" data-affiliate="beehiiv" target="_blank" rel="noopener sponsored">Try beehiiv</a>
+          <span class="meta"> · Affiliate link · <a href="/which-newsletter/disclosure.html">Disclosure</a></span>
+        </p>
+      </div>
+
+      <h2 id="decide">1. Decide if a move fits</h2>
+      <p>
+        Medium is a reading platform: its feed, tags, and publications help strangers discover your posts, and the Partner Program pays based on member reading.
+        beehiiv is a newsletter platform: your posts go to subscribers’ inboxes and live on your own publication site, and you earn through paid subscriptions, ads, Boosts, and sponsorships.
+      </p>
+      <p>A move usually makes sense when:</p>
+      <ul>
+        <li>You want a direct relationship with readers that doesn’t depend on a feed algorithm.</li>
+        <li>Your Partner Program earnings swing a lot and you want income you can plan around.</li>
+        <li>You want to sell your own paid tier, sponsorships, or products to your audience.</li>
+        <li>You want your archive on a site and domain you control.</li>
+      </ul>
+      <p>Stay on Medium (or keep it alongside) if most of your readers find you through Medium’s feed and publications and you aren’t ready to rebuild that discovery yourself.</p>
+
+      <h2 id="caveats">2. Honest caveats</h2>
+      <ul>
+        <li><strong>Followers aren’t subscribers.</strong> A Medium follow is a feed connection. You only have a path to email for readers who chose to get your stories by email, and what you can export depends on Medium’s current tools.</li>
+        <li><strong>Discovery drops at first.</strong> beehiiv has growth tools (referrals, recommendations, Boosts), but it doesn’t hand you a ready-made feed of readers. Expect to rebuild reach.</li>
+        <li><strong>Partner Program income doesn’t transfer.</strong> Posts you move off Medium or put behind your own paywall stop earning there.</li>
+        <li><strong>Formatting needs a pass.</strong> Embeds, image captions, and code blocks can import imperfectly. Plan time to fix your best posts.</li>
+        <li><strong>Duplicate content needs a plan.</strong> Publishing the same post in two places without canonical links can split search signals.</li>
+      </ul>
+
+      <h2 id="options">3. Leave vs. run both</h2>
+      <p>Most Medium writers don’t need a hard cutover. Common patterns:</p>
+      <ul>
+        <li><strong>Medium for reach, beehiiv for the list.</strong> Keep publishing on Medium and add a clear signup link to your beehiiv newsletter at the end of each post. Lowest risk.</li>
+        <li><strong>beehiiv first, Medium second.</strong> Publish on beehiiv, then republish selected posts on Medium later with a canonical link back to the original.</li>
+        <li><strong>Full move.</strong> Move the archive, stop publishing on Medium, and leave a pinned pointer. Cleanest for you, biggest short-term traffic hit.</li>
+      </ul>
+      <p>If you aren’t sure, start with the first pattern and watch how many readers sign up.</p>
+
+      <h2 id="export">4. Export from Medium</h2>
+      <p>Typical path (verify in Medium’s current settings and help docs):</p>
+      <ul>
+        <li>Request your <strong>account data download</strong> from Medium’s settings. It usually includes your posts as HTML files.</li>
+        <li>If your account offers it, download your <strong>email subscriber list</strong> (readers who chose to get your stories by email) as a CSV.</li>
+        <li>Save a list of your <strong>top posts by reads</strong> so you know what to move and fix first.</li>
+        <li>Store all raw exports offline before you change anything.</li>
+      </ul>
+
+      <h2 id="import">5. Import readers into beehiiv</h2>
+      <ol class="steps">
+        <li>
+          <strong>Create the publication first</strong>
+          Branding, sender name, reply-to address, and a short welcome email that mentions Medium so readers recognize you.
+        </li>
+        <li>
+          <strong>Import only people with clear consent</strong>
+          Email subscribers who opted in are fair candidates. Don’t scrape or guess addresses for followers. If consent is unclear, invite people with a link instead of importing them.
+        </li>
+        <li>
+          <strong>Tag the source</strong>
+          Add a tag like “from-medium” so you can send a short “here’s why you’re getting this” note.
+        </li>
+        <li>
+          <strong>Spot-check counts</strong>
+          Compare imported totals against your export before you send anything.
+        </li>
+      </ol>
+
+      <div class="soft-box">
+        <p>Setting up your publication while your Medium export is processing?</p>
+        <p>
+          <a class="btn" href="https://www.beehiiv.com/?via=tolmond-harrison" data-affiliate="beehiiv" target="_blank" rel="noopener sponsored">Open beehiiv</a>
+          <span class="meta"> · Affiliate link · <a href="/which-newsletter/disclosure.html">Disclosure</a></span>
+        </p>
+      </div>
+
+      <h2 id="posts">6. Posts, canonicals, and SEO</h2>
+      <ul>
+        <li><strong>Move selectively.</strong> Bring over your evergreen, high-read posts first. Old news posts can stay on Medium.</li>
+        <li><strong>Check beehiiv’s import options.</strong> beehiiv has offered post importers for some platforms. Check its current docs for Medium or RSS import before you copy posts over by hand.</li>
+        <li><strong>Set canonicals deliberately.</strong> If you keep a post in both places, pick one original. Medium has supported setting a canonical link on imported stories; check its current help docs for how to point a Medium copy back to your beehiiv post.</li>
+        <li><strong>Fix formatting.</strong> Re-check headings, images, embeds, and links on every moved post.</li>
+        <li><strong>Add a signup prompt to Medium posts.</strong> A short line and link at the end of each story is the simplest way to turn Medium readers into subscribers. Check Medium’s current rules on links and calls to action.</li>
+      </ul>
+
+      <h2 id="money">7. Replacing Partner Program income</h2>
+      <ul>
+        <li><strong>Paid tier.</strong> Offer extra posts or an archive to paying subscribers. See <a href="/which-newsletter/guides/start-paid-newsletter-beehiiv.html">start a paid newsletter on beehiiv</a>.</li>
+        <li><strong>Ads and Boosts.</strong> Check which plan you need for beehiiv’s ad network and Boosts, and what list size they require.</li>
+        <li><strong>Sponsorships.</strong> Sell your own sponsor slots once your list is engaged.</li>
+        <li><strong>Compare real numbers.</strong> Use your actual Medium earnings and beehiiv’s current plan prices; don’t rely on income claims from other writers. See <a href="/which-newsletter/guides/beehiiv-pricing.html">beehiiv pricing explained</a> and <a href="/which-newsletter/guides/beehiiv-monetization.html">monetize on beehiiv</a>.</li>
+      </ul>
+
+      <h2 id="dns">8. Domain and sending setup</h2>
+      <ul>
+        <li>If you have your own domain, add the SPF/DKIM records beehiiv asks for, plus a DMARC record if you don’t have one. Keep a single SPF record per domain.</li>
+        <li>Use the same name readers know from Medium as your sender name.</li>
+        <li>For a larger imported list, send the first issues to your most engaged readers first and follow beehiiv’s warm-up guidance.</li>
+      </ul>
+
+      <h2 id="cutover">9. Announcement and cutover</h2>
+      <ol class="steps">
+        <li>
+          <strong>Announce on Medium</strong>
+          Publish a short story explaining where your newsletter lives and what subscribers get.
+        </li>
+        <li>
+          <strong>Send a welcome to imported readers</strong>
+          Remind them how they know you and make unsubscribing easy.
+        </li>
+        <li>
+          <strong>Update every link</strong>
+          Medium bio, social profiles, and your website should point to your beehiiv signup page.
+        </li>
+        <li>
+          <strong>Watch the first few weeks</strong>
+          Track open rates, replies, and unsubscribes, and adjust frequency if needed.
+        </li>
+        <li>
+          <strong>Keep the Medium account</strong>
+          Even after a full move, a pinned pointer story keeps late readers from getting lost.
+        </li>
+      </ol>
+
+      <h2 id="checklist">Final checklist</h2>
+      <ul>
+        <li>Decision made: run both, beehiiv first, or full move</li>
+        <li>Medium data download and subscriber list (if offered) backed up offline</li>
+        <li>Only opted-in email subscribers imported, tagged “from-medium”</li>
+        <li>Top posts moved, formatting fixed, canonicals set on any duplicates</li>
+        <li>Signup prompt added to Medium posts and bio</li>
+        <li>Sending domain authenticated (if using your own domain)</li>
+        <li>Monetization plan written down with real numbers</li>
+        <li>Announcement story published and welcome email sent</li>
+      </ul>
+
+      <div class="soft-box">
+        <p>
+          If you want a list you own, your own site, and income from paid tiers, ads, and sponsors, beehiiv is the path this guide assumes.
+          If Medium’s feed brings most of your readers and the Partner Program pays well for you, keeping Medium as your main home may still be the better choice.
+        </p>
+        <p>
+          <a class="btn" href="https://www.beehiiv.com/?via=tolmond-harrison" data-affiliate="beehiiv" target="_blank" rel="noopener sponsored">Start with beehiiv</a>
+          <span class="meta"> · Affiliate link · <a href="/which-newsletter/disclosure.html">Disclosure</a></span>
+        </p>
+        <p class="meta">Or return to the <a href="/which-newsletter/compare.html">full comparison</a>.</p>
+      </div>
+
+      <p>
+        Related:
+        <a href="/which-newsletter/guides/substack-to-beehiiv.html">Migrate Substack → beehiiv</a> ·
+        <a href="/which-newsletter/guides/substack-alternatives.html">Substack alternatives</a> ·
+        <a href="/which-newsletter/guides/beehiiv-monetization.html">Monetize on beehiiv</a> ·
+        <a href="/which-newsletter/guides/beehiiv-pricing.html">beehiiv pricing</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <nav aria-label="Footer">
+        <a href="/which-newsletter/">Home</a>
+        <a href="/which-newsletter/compare.html">Compare</a>
+        <a href="/which-newsletter/about.html">About</a>
+        <a href="/which-newsletter/disclosure.html">Affiliate disclosure</a>
+        <a href="/which-newsletter/terms.html">Terms</a>
+        <a href="/which-newsletter/privacy.html">Privacy</a>
+      </nav>
+      <p>Which Newsletter is an independent site. Not affiliated with beehiiv, Kit, Ghost, Substack, MailerLite, Buttondown, or Medium unless stated otherwise.</p>
+    </div>
+  </footer>
+  <script data-goatcounter="https://whichnewsletter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
