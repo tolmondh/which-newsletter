@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migrate Brevo (Sendinblue) to beehiiv: export contacts, keep transactional email, DNS, and cutover | Which Newsletter</title>
+  <meta name="description" content="Process map for moving a newsletter from Brevo (formerly Sendinblue) to beehiiv: filter out blocklisted contacts, export a comma-separated CSV, map lists and attributes, decide what to keep in Brevo for transactional mail, authenticate a sending subdomain, and cut over.">
+  <link rel="stylesheet" href="/which-newsletter/styles.css">
+  <link rel="canonical" href="https://tolmondh.github.io/which-newsletter/guides/brevo-to-beehiiv.html">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-logo" href="/which-newsletter/">Which Newsletter</a>
+      <nav aria-label="Primary">
+        <ul class="site-nav">
+          <li><a href="/which-newsletter/">Home</a></li>
+          <li><a href="/which-newsletter/compare.html">Compare</a></li>
+          <li><a href="/which-newsletter/guides/" aria-current="page">Guides</a></li>
+          <li><a href="/which-newsletter/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <h1>Migrate Brevo (Sendinblue) to beehiiv</h1>
+      <p class="lede">
+        A practical process map for publishers moving an editorial newsletter out of Brevo (formerly Sendinblue) into beehiiv:
+        decide whether to move everything or keep Brevo for transactional email, export only subscribed contacts as a comma-separated CSV,
+        map lists and attributes, swap signup forms, isolate sending domains, and cut over cleanly.
+        Confirm every menu path and limit against current Brevo and beehiiv help docs before changing anything.
+      </p>
+      <p class="affiliate-notice"><strong>Commission notice:</strong> If you sign up through links on this page, I may earn a commission at no cost to you. It doesn't change what I recommend. <a href="/which-newsletter/disclosure.html">Details</a>.</p>
+      <p class="meta">Guide outline · December 2026 · See also <a href="/which-newsletter/guides/beehiiv-vs-brevo.html">beehiiv vs Brevo</a> · <a href="/which-newsletter/disclosure.html">Affiliate disclosure</a></p>
+
+      <nav class="guide-toc" aria-labelledby="toc-heading">
+        <h2 id="toc-heading">On this page</h2>
+        <ol>
+          <li><a href="#decide">Decide if a move fits</a></li>
+          <li><a href="#caveats">Honest caveats</a></li>
+          <li><a href="#inventory">Take inventory first</a></li>
+          <li><a href="#export">Export subscribed contacts from Brevo</a></li>
+          <li><a href="#csv">Clean and check your CSV</a></li>
+          <li><a href="#import">Import into beehiiv</a></li>
+          <li><a href="#automations">Lists, segments, and automations</a></li>
+          <li><a href="#forms">Swap Brevo signup forms and webhooks</a></li>
+          <li><a href="#dns">Domain and sending setup</a></li>
+          <li><a href="#cutover">Cutover</a></li>
+          <li><a href="#checklist">Final checklist</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="decide">1. Decide if a move fits</h2>
+      <p>
+        Brevo is a multi-channel marketing and CRM suite (email campaigns, transactional SMTP/API, SMS, WhatsApp, and sales pipelines).
+        Moving to <a href="https://www.beehiiv.com/?via=tolmond-harrison" data-affiliate="beehiiv" target="_blank" rel="noopener sponsored">beehiiv</a> makes sense when your newsletter is a publication first — you want hosted web posts,
+        a cleaner writing workflow, referral/recommendation growth tools, and built-in newsletter monetization options rather than a CRM campaign builder.
+      </p>
+      <p>
+        If you are still weighing the two platforms, read <a href="/which-newsletter/guides/beehiiv-vs-brevo.html">beehiiv vs Brevo</a> first.
+        Note that you do not have to cancel Brevo completely: many teams move their editorial newsletter to beehiiv while leaving Brevo running for transactional receipts, password resets, or CRM deals.
+      </p>
+
+      <h2 id="caveats">2. Honest caveats</h2>
+      <ul>
+        <li><strong>Transactional email does not move to beehiiv:</strong> beehiiv is for newsletters and publications, not app receipts, password resets, or SMTP relay. Keep Brevo (or another transactional provider) for those.</li>
+        <li><strong>SMS, WhatsApp, and CRM pipelines stay behind:</strong> If your business relies on Brevo’s multi-channel automations or sales CRM, plan a split setup instead of a full rip-and-replace.</li>
+        <li><strong>Different pricing models:</strong> Brevo commonly meters by email send volume while beehiiv meters by subscriber tier. Check current pricing pages for both platforms before you switch so you are not surprised as your list or send cadence changes.</li>
+        <li><strong>Engagement history does not transfer cleanly:</strong> Historical open/click logs stay in Brevo. Export or screenshot any campaign reports you need for sponsors or records before downgrading.</li>
+      </ul>
+
+      <h2 id="inventory">3. Take inventory first</h2>
+      <p>Before exporting a single row, write down what currently lives in Brevo:</p>
+      <ul>
+        <li><strong>Contact lists and folders:</strong> Which lists represent active newsletter readers versus one-off leads, customers, or unsubscribed contacts.</li>
+        <li><strong>Custom contact attributes:</strong> Fields like first name, signup source, or topic interest that you actually use in personalization or segmentation.</li>
+        <li><strong>Active forms and landing pages:</strong> Every Brevo embedded form, pop-up, WordPress/Shopify plugin, or Zapier/Make workflow that adds contacts.</li>
+        <li><strong>Automations:</strong> Welcome sequences, lead-magnet deliveries, or re-engagement flows.</li>
+        <li><strong>Transactional SMTP/API keys:</strong> Any website or app sending system emails through Brevo so you do not accidentally break them during cutover.</li>
+      </ul>
+
+      <h2 id="export">4. Export subscribed contacts from Brevo</h2>
+      <p>
+        Never export your entire unfiltered Brevo database and upload it blindly — that risks importing blocklisted or unsubscribed contacts.
+        Per Brevo’s contact-export workflow (verify current labels in Brevo’s Help Center):
+      </p>
+      <ol>
+        <li>Open <strong>CRM &gt; Contacts</strong> in Brevo.</li>
+        <li>
+          Filter to active, subscribed newsletter contacts before selecting rows. You can either load a specific newsletter list via
+          <strong>Load a list or segment</strong>, or apply a subscription filter such as
+          <strong>Add filter &gt; Marketing &gt; Email &gt; Email campaigns subscriptions &gt; Subscribed</strong> so blocklisted contacts are excluded.
+        </li>
+        <li>
+          Select all matching rows: check the checkbox in the <strong>CONTACT</strong> column, then click
+          <strong>Select all contacts</strong> at the top right of the table (otherwise you only select the first page).
+        </li>
+        <li>Click <strong>More actions &gt; Export</strong>.</li>
+        <li>
+          Choose the fields to include: <code>EMAIL</code>, <code>LAST CHANGED</code>, and <code>CREATION DATE</code> are selected by default.
+          Add any attributes you use (such as <code>FIRSTNAME</code> or <code>LASTNAME</code>), expand <strong>System data</strong> if you want
+          <code>List ID</code> for tagging, and expand <strong>Subscriptions</strong> if you want to verify subscription status in the file.
+        </li>
+        <li>
+          Under file setup, choose <strong>comma (<code>,</code>)</strong> as the CSV field separator rather than semicolon (<code>;</code>) —
+          comma-separated files import cleanly into beehiiv without manual reformatting.
+        </li>
+        <li>
+          Click <strong>Start export</strong> (optionally toggle <strong>Send export by email</strong>), then download the finished CSV from the
+          <strong>Notifications</strong> bell icon at the top right.
+        </li>
+      </ol>
+      <p>
+        <em>Optional backup:</em> Run a separate export of blocklisted/unsubscribed contacts and store it offline (clearly named <code>brevo-unsubscribed-do-not-import.csv</code>)
+        so you have a compliance record without ever uploading it to your active list.
+      </p>
+
+      <h2 id="csv">5. Clean and check your CSV</h2>
+      <p>Open the downloaded CSV in a spreadsheet editor before importing:</p>
+      <ul>
+        <li>Confirm the delimiter is a comma and that column headers (especially <code>EMAIL</code>) are intact.</li>
+        <li>Spot-check the subscription status column if exported; remove any row marked unsubscribed, blocklisted, or hard-bounced.</li>
+        <li>Drop unused CRM columns (internal IDs, phone numbers, deal fields) so you only create custom fields in beehiiv that you will actually use.</li>
+        <li>If you exported multiple lists separately, either keep one CSV per list (so you can tag each upload in beehiiv) or add a clean <code>source_list</code> column.</li>
+      </ul>
+
+      <h2 id="import">6. Import into beehiiv</h2>
+      <ol>
+        <li>Create your publication on <a href="https://www.beehiiv.com/?via=tolmond-harrison" data-affiliate="beehiiv" target="_blank" rel="noopener sponsored">beehiiv</a> and set up any custom fields you plan to map (e.g., first name).</li>
+        <li>Go to your beehiiv audience import tool and upload the cleaned, subscribed-only CSV.</li>
+        <li>Map the email column and any custom fields you kept.</li>
+        <li>Apply a migration tag such as <code>from-brevo</code> (plus list-specific tags if you uploaded separate files) so you can track deliverability and engagement for migrated readers separately from new signups.</li>
+        <li>Verify that imported contacts are marked active and check whether any welcome automation is paused during import so existing subscribers do not receive a "thanks for joining" email by mistake.</li>
+      </ol>
+
+      <h2 id="automations">7. Lists, segments, and automations</h2>
+      <p>
+        Brevo organizes contacts by lists, folders, and CRM attributes; beehiiv centers on one publication audience divided by segments, tags, and custom fields.
+      </p>
+      <ul>
+        <li><strong>Recreate only what earns its keep:</strong> Rebuild your core welcome email and main newsletter template in beehiiv first.</li>
+        <li><strong>Skip unnecessary complexity:</strong> If you had multi-branch CRM or SMS workflows in Brevo, do not force them into beehiiv — leave CRM/transactional flows in Brevo and keep beehiiv focused on publishing and reader growth.</li>
+        <li><strong>Archive posts:</strong> Brevo campaign emails do not automatically become a public blog. If you want past issues on your beehiiv site, manually republish your best 5–10 evergreen issues rather than migrating every old promo blast.</li>
+      </ul>
+
+      <h2 id="forms">8. Swap Brevo signup forms and webhooks</h2>
+      <p>Before your first live send on beehiiv, close every leak that still sends new subscribers into Brevo:</p>
+      <ul>
+        <li>Replace Brevo embedded signup forms and pop-ups on your website with beehiiv embed forms or subscribe links.</li>
+        <li>Update WordPress, Webflow, Shopify, or Squarespace integrations that previously pushed newsletter opt-ins to Brevo.</li>
+        <li>Point Zapier, Make, or API webhooks for newsletter signups to beehiiv (leaving transactional/CRM webhooks pointed at Brevo if you are keeping it).</li>
+        <li>Submit a test email through every updated form and confirm it lands in beehiiv with the expected welcome email.</li>
+      </ul>
+
+      <h2 id="dns">9. Domain and sending setup</h2>
+      <p>
+        Authenticate your custom sending domain in beehiiv (SPF, DKIM, and DMARC records per beehiiv’s current DNS instructions) before sending to your full list.
+      </p>
+      <ul>
+        <li><strong>If you are keeping Brevo for transactional email:</strong> Send your beehiiv newsletter from a dedicated subdomain (for example, <code>news.yourdomain.com</code>) while Brevo continues sending receipts or alerts from another subdomain (for example, <code>mail.yourdomain.com</code>). Separating subdomains protects transactional deliverability from marketing/newsletter reputation shifts and avoids DNS record conflicts.</li>
+        <li><strong>If you are leaving Brevo completely:</strong> Authenticate your domain in beehiiv, confirm DNS propagation, and remove old Brevo DNS records only after you are sure nothing still sends through Brevo.</li>
+      </ul>
+
+      <h2 id="cutover">10. Cutover</h2>
+      <ol>
+        <li><strong>Final delta export:</strong> Right after swapping your signup forms, export any new subscribers who joined Brevo during the setup window and import them into beehiiv.</li>
+        <li><strong>Send a test issue:</strong> Send a preview to yourself across Gmail, Outlook, and Apple Mail to check formatting, links, and reply-to address.</li>
+        <li><strong>Warm up gently if your list is large:</strong> If you have a large audience, consider sending your first issue to your most engaged readers first before emailing the full list, and monitor bounces and spam complaints.</li>
+        <li><strong>Pause Brevo newsletter campaigns:</strong> Stop any scheduled marketing campaigns in Brevo so readers do not get duplicates.</li>
+        <li><strong>Downgrade or cancel carefully:</strong> Wait one to two weeks to confirm no stray form is still feeding Brevo, export any campaign analytics you want to keep, and then downgrade or cancel your Brevo marketing plan (leaving transactional/free tier intact if you still use SMTP/API).</li>
+      </ol>
+
+      <h2 id="checklist">11. Final checklist</h2>
+      <ul>
+        <li>Newsletter lists separated from transactional SMTP/API, SMS, and CRM workflows</li>
+        <li>Subscribed-only CSV exported from Brevo using comma (<code>,</code>) separator</li>
+        <li>Blocklisted, unsubscribed, and bounced contacts excluded (archived offline only)</li>
+        <li>Imported into beehiiv with <code>from-brevo</code> tag and welcome automation paused during upload</li>
+        <li>Welcome email and core newsletter template rebuilt and tested</li>
+        <li>Website forms, plugins, and Zapier/Make hooks switched to beehiiv and verified</li>
+        <li>Sending domain (or dedicated newsletter subdomain) authenticated with SPF/DKIM/DMARC</li>
+        <li>Final delta export completed and Brevo marketing campaigns paused</li>
+      </ul>
+
+      <div class="soft-box">
+        <p>If your Brevo account is mostly carrying an editorial newsletter and you want a dedicated publication home with web posts, growth tools, and monetization options, beehiiv is the path this guide maps. If you rely heavily on Brevo for transactional email or CRM, keep Brevo for those jobs and run your newsletter on beehiiv with a separate subdomain.</p>
+        <p>
+          <a class="btn" href="https://www.beehiiv.com/?via=tolmond-harrison" data-affiliate="beehiiv" target="_blank" rel="noopener sponsored">Start with beehiiv</a>
+          <span class="meta"> · Affiliate link · <a href="/which-newsletter/disclosure.html">Disclosure</a></span>
+        </p>
+        <p class="meta">Or return to the <a href="/which-newsletter/compare.html">full comparison</a>.</p>
+      </div>
+
+      <p>
+        Related:
+        <a href="/which-newsletter/guides/beehiiv-vs-brevo.html">beehiiv vs Brevo</a> ·
+        <a href="/which-newsletter/guides/mailchimp-to-beehiiv.html">Migrate Mailchimp → beehiiv</a> ·
+        <a href="/which-newsletter/guides/mailerlite-to-beehiiv.html">Migrate MailerLite → beehiiv</a> ·
+        <a href="/which-newsletter/guides/beehiiv-monetization.html">Monetize on beehiiv</a> ·
+        <a href="/which-newsletter/guides/beehiiv-pricing.html">beehiiv pricing</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <nav aria-label="Footer">
+        <a href="/which-newsletter/">Home</a>
+        <a href="/which-newsletter/compare.html">Compare</a>
+        <a href="/which-newsletter/about.html">About</a>
+        <a href="/which-newsletter/disclosure.html">Affiliate disclosure</a>
+        <a href="/which-newsletter/terms.html">Terms</a>
+        <a href="/which-newsletter/privacy.html">Privacy</a>
+      </nav>
+      <p>Which Newsletter is an independent site. Not affiliated with beehiiv, Kit, Ghost, Substack, Brevo, Mailchimp, or MailerLite unless stated otherwise.</p>
+    </div>
+  </footer>
+  <script data-goatcounter="https://whichnewsletter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
